@@ -27,6 +27,8 @@
             --text-dark: #f9f9f9;
             --social-light: #f0f0f0;
             --social-dark: #444;
+            --muted-light: #888;
+            --muted-dark: #999;
             --transition-speed: 0.3s;
         }
         body {
@@ -76,28 +78,61 @@
             justify-content: center;
             gap: 15px;
         }
-        .social-icons a {
+        .social-icons a,
+        .social-icons button {
             text-decoration: none;
+            font-family: inherit;
             font-size: 1.2em;
             display: flex;
             align-items: center;
             justify-content: center;
             color: inherit;
             padding: 18px 24px;
+            border: 0;
             border-radius: 10px;
             background-color: var(--social-light);
+            cursor: pointer;
             transition: background-color var(--transition-speed), box-shadow var(--transition-speed);
         }
-        .social-icons a:hover {
+        .social-icons a:hover,
+        .social-icons button:hover {
             background-color: #e0e0e0;
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
         }
-        body.dark-mode .social-icons a {
+        body.dark-mode .social-icons a,
+        body.dark-mode .social-icons button {
             background-color: var(--social-dark);
             color: var(--text-dark);
         }
-        body.dark-mode .social-icons a:hover {
+        body.dark-mode .social-icons a:hover,
+        body.dark-mode .social-icons button:hover {
             background-color: #555;
+        }
+        /* Título de sección: misma tipografía, más discreto */
+        .section-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--muted-light);
+            margin: 30px 0 14px 0;
+            transition: color var(--transition-speed);
+        }
+        body.dark-mode .section-title {
+            color: var(--muted-dark);
+        }
+        /* Marca de servicio con acceso restringido */
+        .candado {
+            margin-left: 0.5em;
+            font-size: 0.8em;
+            opacity: 0.6;
+        }
+        /* Dirección de servidor: monoespaciada y discreta */
+        .dir {
+            margin-left: 0.5em;
+            font-family: 'SFMono-Regular', Consolas, monospace;
+            font-size: 0.78em;
+            opacity: 0.65;
         }
         .toggle-switch {
             position: absolute;
@@ -177,7 +212,8 @@
                 padding: 15px;
                 margin: 15px 0;
             }
-            .social-icons a {
+            .social-icons a,
+            .social-icons button {
                 padding: 15px 20px;
                 font-size: 1.2em;
             }
@@ -194,9 +230,13 @@
                 padding: 10px;
                 margin: 10px 0;
             }
-            .social-icons a {
+            .social-icons a,
+            .social-icons button {
                 padding: 12px 15px;
                 font-size: 1.1em;
+            }
+            .dir {
+                display: none; /* En pantallas chicas estorba */
             }
         }
     </style>
@@ -214,44 +254,86 @@
         </div>
     </header>
     <main class="content">
+
+        <!-- ===================== SERVICIOS ===================== -->
+        <h2 class="section-title">Servicios</h2>
         <div class="social-icons">
-            <a href="https://github.com/mxhectorvega" target="_blank" class="github" aria-label="GitHub">
+            <a href="https://met.mxhectorvega.qzz.io" target="_blank" rel="noopener" aria-label="SIMMOP Veracruz">
+                <i class="fas fa-water"></i> SIMMOP
+            </a>
+            <a href="https://retrogames.mxhectorvega.qzz.io" target="_blank" rel="noopener" aria-label="Retrogames">
+                <i class="fas fa-gamepad"></i> Retrogames
+            </a>
+            <a href="https://bsm.mxhectorvega.qzz.io" target="_blank" rel="noopener" aria-label="BSM">
+                <i class="fas fa-shield-alt"></i> BSM
+            </a>
+            <a href="https://inteligencia.mxhectorvega.qzz.io" target="_blank" rel="noopener" aria-label="AnythingLLM">
+                <i class="fas fa-robot"></i> AnythingLLM
+            </a>
+            <a href="https://jellyfin.mxhectorvega.qzz.io" target="_blank" rel="noopener" aria-label="Jellyfin Server">
+                <img src="jellyfin.svg" alt="Jellyfin"> Jellyfin
+            </a>
+            <a href="https://immich.mxhectorvega.qzz.io" target="_blank" rel="noopener" aria-label="Immich">
+                <i class="fas fa-images"></i> Immich
+            </a>
+            <a href="https://descargas.mxhectorvega.qzz.io" target="_blank" rel="noopener" aria-label="Descargas">
+                <i class="fas fa-download"></i> Descargas
+            </a>
+            <a href="https://archivos.mxhectorvega.qzz.io" target="_blank" rel="noopener" aria-label="Archivos">
+                <i class="fas fa-folder-open"></i> Archivos
+            </a>
+            <button type="button" class="copiar" data-copiar="mc.mxhectorvega.qzz.io:80"
+                    aria-label="Copiar la dirección del servidor de Minecraft">
+                <i class="fas fa-cube"></i> Minecraft <span class="dir">mc.mxhectorvega.qzz.io:80</span>
+            </button>
+            <a href="https://mxhectorvega.qzz.io/examen/" target="_blank" rel="noopener" aria-label="Examen PFAM-2026, requiere acceso">
+                <i class="fas fa-graduation-cap"></i> Examen PFAM-2026 <i class="fas fa-lock candado"></i>
+            </a>
+        </div>
+
+        <!-- ===================== REDES ===================== -->
+        <h2 class="section-title">Redes</h2>
+        <div class="social-icons">
+            <a href="https://github.com/mxhectorvega" target="_blank" rel="noopener" class="github" aria-label="GitHub">
                 <i class="fab fa-github"></i> GitHub
             </a>
-            <a href="https://jellyfin.mxhectorvega.qzz.io" target="_blank" class="jellyfin" aria-label="Jellyfin Server">
-                <img src="jellyfin.svg" alt="Jellyfin"> Jellyfin Server
-            </a>
-            <a href="https://t.me/s/mxhectorvega" target="_blank" class="telegram" aria-label="Telegram Blog">
+            <a href="https://t.me/s/mxhectorvega" target="_blank" rel="noopener" class="telegram" aria-label="Telegram Blog">
                 <i class="fab fa-telegram"></i> Telegram Blog
             </a>
-            <a href="https://youtube.com/@mxhectorvega" target="_blank" class="youtube" aria-label="YouTube">
+            <a href="https://youtube.com/@mxhectorvega" target="_blank" rel="noopener" class="youtube" aria-label="YouTube">
                 <i class="fab fa-youtube"></i> YouTube
             </a>
-            <a href="https://twitter.com/mxhectorvega" target="_blank" class="twitter" aria-label="Twitter">
+            <a href="https://twitter.com/mxhectorvega" target="_blank" rel="noopener" class="twitter" aria-label="Twitter">
                 <i class="fab fa-twitter"></i> Twitter
             </a>
-            <a href="https://instagram.com/mxhectorvega" target="_blank" class="instagram" aria-label="Instagram">
+            <a href="https://instagram.com/mxhectorvega" target="_blank" rel="noopener" class="instagram" aria-label="Instagram">
                 <i class="fab fa-instagram"></i> Instagram
             </a>
-            <a href="https://www.facebook.com/mxhectorvega.web" target="_blank" class="facebook" aria-label="Facebook">
+            <a href="https://www.facebook.com/mxhectorvega.web" target="_blank" rel="noopener" class="facebook" aria-label="Facebook">
                 <i class="fab fa-facebook"></i> Facebook
             </a>
-            <a href="https://tiktok.com/@mxhectorvega" target="_blank" class="tiktok" aria-label="TikTok">
+            <a href="https://tiktok.com/@mxhectorvega" target="_blank" rel="noopener" class="tiktok" aria-label="TikTok">
                 <i class="fab fa-tiktok"></i> TikTok
             </a>
-            <a href="https://twitch.com/mxhectorvega" target="_blank" class="twitch" aria-label="Twitch">
+            <a href="https://twitch.com/mxhectorvega" target="_blank" rel="noopener" class="twitch" aria-label="Twitch">
                 <i class="fab fa-twitch"></i> Twitch
             </a>
-            <a href="https://open.spotify.com/user/3163q7qxsi5frxzqwanxkk7dqroq?si=5312b046b24d4599" target="_blank" class="spotify" aria-label="Spotify Playlist">
+            <a href="https://open.spotify.com/user/3163q7qxsi5frxzqwanxkk7dqroq?si=5312b046b24d4599" target="_blank" rel="noopener" class="spotify" aria-label="Spotify Playlist">
                 <i class="fab fa-spotify"></i> Spotify Playlist
             </a>
-            <a href="https://www.paypal.com/donate/?hosted_button_id=GLZPMA229JT8U" target="_blank" class="paypal" aria-label="PayPal Donaciones">
+        </div>
+
+        <!-- ===================== APOYO ===================== -->
+        <h2 class="section-title">Apoyo</h2>
+        <div class="social-icons">
+            <a href="https://www.paypal.com/donate/?hosted_button_id=GLZPMA229JT8U" target="_blank" rel="noopener" class="paypal" aria-label="PayPal Donaciones">
                 <i class="fab fa-paypal"></i> PayPal Donaciones
             </a>
-            <a href="https://buymeacoffee.com/mxhectorvega" target="_blank" class="buymeacoffee" aria-label="Comprame un café">
+            <a href="https://buymeacoffee.com/mxhectorvega" target="_blank" rel="noopener" class="buymeacoffee" aria-label="Comprame un café">
                 <i class="fas fa-coffee"></i> Comprame un café
             </a>
         </div>
+
     </main>
     <footer>
         <p>🄯 2026 Todos los derechos reservados.</p>
@@ -275,7 +357,29 @@
                 localStorage.setItem('dark-mode', 'disabled');
             }
         });
+
+        // Copiar la dirección de un servidor (Minecraft) al portapapeles
+        document.querySelectorAll('button.copiar').forEach((boton) => {
+            boton.addEventListener('click', async () => {
+                const texto = boton.dataset.copiar;
+                try {
+                    await navigator.clipboard.writeText(texto);
+                } catch (e) {
+                    // Navegadores viejos o contexto no seguro
+                    const area = document.createElement('textarea');
+                    area.value = texto;
+                    document.body.appendChild(area);
+                    area.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(area);
+                }
+                const dir = boton.querySelector('.dir');
+                if (!dir) return;
+                const original = dir.textContent;
+                dir.textContent = '¡copiado!';
+                setTimeout(() => { dir.textContent = original; }, 1600);
+            });
+        });
     </script>
 </body>
 </html>
-
