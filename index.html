@@ -78,11 +78,14 @@
             color: inherit;
         }
         /* ===================== Estructura =====================
-           Movil: una sola columna, todo del mismo ancho, en este orden:
-           logo, descripcion, redes, bienvenida del blog, servicios,
-           donaciones, video.
-           Escritorio: los botones a la izquierda y a la derecha la
-           bienvenida del blog con el video debajo. */
+           El corte es por ORIENTACION, no por ancho de pantalla: asi el
+           telefono acostado se acomoda igual que la computadora.
+           Vertical (telefono normal): una sola columna y todo del mismo
+           ancho, en orden logo, descripcion, redes, bienvenida del blog,
+           servicios, donaciones, video.
+           Horizontal (computadora o telefono acostado): los botones a la
+           izquierda en una columna delgada y a la derecha la bienvenida
+           del blog con el video debajo. */
         .content {
             text-align: center;
             padding: 5px;
@@ -92,26 +95,23 @@
         }
         .cols,
         .col {
-            display: contents; /* en movil los bloques se aplanan */
-        }
-        #redes {
-            order: 2;
+            display: contents; /* en vertical los bloques se aplanan */
         }
         #blog {
-            order: 3;
+            order: 2;
         }
         #servicios {
-            order: 4;
+            order: 3;
         }
         #apoyo {
-            order: 5;
+            order: 4;
         }
         #video {
-            order: 6;
+            order: 5;
         }
-        @media (min-width: 900px) {
+        @media (orientation: landscape) {
             body {
-                max-width: 1040px; /* dos columnas necesitan aire */
+                max-width: 1040px;
             }
             .content {
                 display: block;
@@ -119,12 +119,18 @@
             .cols {
                 display: flex;
                 align-items: flex-start;
-                gap: 32px;
+                gap: 28px;
                 text-align: left;
             }
             .col {
-                display: block;
-                flex: 1 1 0;
+                display: block; /* en horizontal cada columna ya es real */
+            }
+            .col-botones {
+                flex: 0 0 320px; /* la columna de botones, delgada */
+                min-width: 0;
+            }
+            .col-contenido {
+                flex: 1 1 auto;
                 min-width: 0;
             }
             #blog .section-title,
@@ -380,6 +386,9 @@
         }
 
         /* Redes: una sola linea de logos, sin forma de boton */
+        header .redes {
+            margin-top: 14px;
+        }
         .redes {
             display: flex;
             flex-wrap: wrap;
@@ -421,12 +430,21 @@
         }
 
         /* Movil: todo del mismo ancho */
-        @media (max-width: 899px) {
+        @media (orientation: portrait) {
             .redes a {
                 width: 38px;
                 height: 38px;
                 font-size: 1.25rem;
             }
+        }
+
+        /* La bienvenida del blog: el texto un poco mas grande */
+        #blog .card .card-meta b {
+            font-size: 1.15rem;
+        }
+        #blog .card .card-meta > span {
+            font-size: 0.95rem;
+            line-height: 1.5;
         }
 
         @media (max-width: 768px) {
@@ -476,43 +494,38 @@
         <div class="profile-description">
             <p>Retro Geek</p>
         </div>
+        <nav class="redes" aria-label="Redes sociales">
+            <a href="https://github.com/mxhectorvega" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+                <i class="fab fa-github"></i>
+            </a>
+            <a href="https://blog.mxhectorvega.qzz.io" target="_blank" rel="noopener" aria-label="Blog" title="Blog">
+                <i class="fas fa-blog"></i>
+            </a>
+            <a href="https://youtube.com/@mxhectorvega" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube">
+                <i class="fab fa-youtube"></i>
+            </a>
+            <a href="https://twitter.com/mxhectorvega" target="_blank" rel="noopener" aria-label="Twitter" title="Twitter">
+                <i class="fab fa-twitter"></i>
+            </a>
+            <a href="https://instagram.com/mxhectorvega" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://www.facebook.com/mxhectorvega.web" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">
+                <i class="fab fa-facebook"></i>
+            </a>
+            <a href="https://tiktok.com/@mxhectorvega" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok">
+                <i class="fab fa-tiktok"></i>
+            </a>
+            <a href="https://twitch.com/mxhectorvega" target="_blank" rel="noopener" aria-label="Twitch" title="Twitch">
+                <i class="fab fa-twitch"></i>
+            </a>
+        </nav>
     </header>
     <main class="content">
         <div class="cols">
 
             <!-- ============ COLUMNA IZQUIERDA (botones) ============ -->
             <div class="col col-botones">
-
-                <!-- ===================== REDES ===================== -->
-                <section id="redes">
-                    <h2 class="section-title">Redes</h2>
-                    <div class="redes">
-                        <a href="https://github.com/mxhectorvega" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
-                            <i class="fab fa-github"></i>
-                        </a>
-                        <a href="https://blog.mxhectorvega.qzz.io" target="_blank" rel="noopener" aria-label="Blog" title="Blog">
-                            <i class="fas fa-blog"></i>
-                        </a>
-                        <a href="https://youtube.com/@mxhectorvega" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube">
-                            <i class="fab fa-youtube"></i>
-                        </a>
-                        <a href="https://twitter.com/mxhectorvega" target="_blank" rel="noopener" aria-label="Twitter" title="Twitter">
-                            <i class="fab fa-twitter"></i>
-                        </a>
-                        <a href="https://instagram.com/mxhectorvega" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
-                            <i class="fab fa-instagram"></i>
-                        </a>
-                        <a href="https://www.facebook.com/mxhectorvega.web" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">
-                            <i class="fab fa-facebook"></i>
-                        </a>
-                        <a href="https://tiktok.com/@mxhectorvega" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok">
-                            <i class="fab fa-tiktok"></i>
-                        </a>
-                        <a href="https://twitch.com/mxhectorvega" target="_blank" rel="noopener" aria-label="Twitch" title="Twitch">
-                            <i class="fab fa-twitch"></i>
-                        </a>
-                    </div>
-                </section>
 
                 <!-- ===================== SERVICIOS ===================== -->
                 <section id="servicios">
