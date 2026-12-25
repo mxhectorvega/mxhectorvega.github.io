@@ -209,52 +209,48 @@
             font-size: 0.8em;
             opacity: 0.6;
         }
-        /* Dirección del servidor: oculta, aparece al pasar el cursor o al
-           copiar. Flota debajo del botón para que nada se recorra. */
-        .social-icons button.copiar {
-            position: relative;
+        /* El botón cambia su PROPIO texto: en reposo el nombre, al pasar el
+           cursor la dirección, y al copiar la marca con su palomita. */
+        .social-icons button.copiar .ico-ok,
+        .social-icons button.copiar .dir,
+        .social-icons button.copiar .ok {
+            display: none;
         }
         .social-icons button.copiar .dir {
-            position: absolute;
-            top: calc(100% + 6px);
-            left: 0;
-            right: 0;
-            z-index: 5;
-            padding: 8px 12px;
-            border: 1px solid rgba(0, 0, 0, 0.10);
-            border-radius: 8px;
-            background-color: var(--background-light);
-            color: var(--text-light);
             font-family: 'SFMono-Regular', Consolas, monospace;
-            font-size: 0.72em;
-            line-height: 1.4;
-            white-space: nowrap;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity var(--transition-speed);
+            font-size: 0.82em; /* que quepa en la columna angosta */
+            letter-spacing: -0.01em;
         }
-        body.dark-mode .social-icons button.copiar .dir {
-            border-color: rgba(255, 255, 255, 0.12);
-            background-color: #2b2b2b;
-            color: var(--text-dark);
-        }
-        .social-icons button.copiar:hover .dir,
-        .social-icons button.copiar:focus-visible .dir,
-        .social-icons button.copiar.copiado .dir {
-            opacity: 1;
-        }
-        .dir .ok {
-            display: none;
-            margin-left: 8px;
-            font-family: 'Roboto', sans-serif;
+        .social-icons button.copiar .ok {
             font-weight: 700;
             color: var(--accent-claro);
         }
-        body.dark-mode .dir .ok {
+        body.dark-mode .social-icons button.copiar .ok {
             color: var(--accent-oscuro);
         }
-        .social-icons button.copiar.copiado .dir .ok {
+        /* al pasar el cursor (o con el teclado encima) */
+        .social-icons button.copiar:hover .etiqueta,
+        .social-icons button.copiar:focus-visible .etiqueta {
+            display: none;
+        }
+        .social-icons button.copiar:hover .dir,
+        .social-icons button.copiar:focus-visible .dir {
             display: inline;
+        }
+        /* ya copiado: gana sobre lo anterior por ir despues */
+        .social-icons button.copiar.copiado .etiqueta,
+        .social-icons button.copiar.copiado .dir {
+            display: none;
+        }
+        .social-icons button.copiar.copiado .ico-ok,
+        .social-icons button.copiar.copiado .ok {
+            display: inline;
+        }
+        .social-icons button.copiar.copiado .ico-ok {
+            color: var(--accent-claro);
+        }
+        body.dark-mode .social-icons button.copiar.copiado .ico-ok {
+            color: var(--accent-oscuro);
         }
         .toggle-switch {
             position: absolute;
@@ -666,8 +662,11 @@
                         </a>
                         <button type="button" class="copiar" data-copiar="mc.mxhectorvega.qzz.io:80"
                                 aria-label="Copiar la dirección del servidor de Minecraft">
-                            <i class="fas fa-cube"></i> Servidor Minecraft
-                            <span class="dir">mc.mxhectorvega.qzz.io:80<span class="ok"><i class="fas fa-check"></i> copiado</span></span>
+                            <i class="fas fa-cube"></i>
+                            <i class="fas fa-check ico-ok"></i>
+                            <span class="etiqueta">Servidor Minecraft</span>
+                            <span class="dir">mc.mxhectorvega.qzz.io:80</span>
+                            <span class="ok">copiado</span>
                         </button>
                         <a href="https://examen.mxhectorvega.qzz.io/" target="_blank" rel="noopener" aria-label="Examen PFAM-2026, requiere acceso">
                             <i class="fas fa-graduation-cap"></i> Examen PFAM-2026 <i class="fas fa-lock candado"></i>
