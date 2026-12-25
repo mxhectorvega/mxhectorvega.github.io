@@ -209,19 +209,52 @@
             font-size: 0.8em;
             opacity: 0.6;
         }
-        /* Dirección de servidor: monoespaciada y discreta, en su propio
-           renglón dentro del botón para que no se salga del cuadro */
+        /* Dirección del servidor: oculta, aparece al pasar el cursor o al
+           copiar. Flota debajo del botón para que nada se recorra. */
         .social-icons button.copiar {
-            flex-wrap: wrap;
-            row-gap: 5px;
+            position: relative;
         }
-        .dir {
-            flex: 1 1 100%;
-            margin: 0 0 0 32px; /* alineada con el texto, no con el icono */
+        .social-icons button.copiar .dir {
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 0;
+            right: 0;
+            z-index: 5;
+            padding: 8px 12px;
+            border: 1px solid rgba(0, 0, 0, 0.10);
+            border-radius: 8px;
+            background-color: var(--background-light);
+            color: var(--text-light);
             font-family: 'SFMono-Regular', Consolas, monospace;
             font-size: 0.72em;
-            opacity: 0.65;
-            overflow-wrap: anywhere; /* si aun asi no cabe, parte la cadena */
+            line-height: 1.4;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--transition-speed);
+        }
+        body.dark-mode .social-icons button.copiar .dir {
+            border-color: rgba(255, 255, 255, 0.12);
+            background-color: #2b2b2b;
+            color: var(--text-dark);
+        }
+        .social-icons button.copiar:hover .dir,
+        .social-icons button.copiar:focus-visible .dir,
+        .social-icons button.copiar.copiado .dir {
+            opacity: 1;
+        }
+        .dir .ok {
+            display: none;
+            margin-left: 8px;
+            font-family: 'Roboto', sans-serif;
+            font-weight: 700;
+            color: var(--accent-claro);
+        }
+        body.dark-mode .dir .ok {
+            color: var(--accent-oscuro);
+        }
+        .social-icons button.copiar.copiado .dir .ok {
+            display: inline;
         }
         .toggle-switch {
             position: absolute;
@@ -510,6 +543,26 @@
                 font-size: 1.1em;
             }
         }
+
+        /* Menos aire entre las redes y el primer bloque de abajo: entre el
+           encabezado, el contenido y el margen del titulo sumaban 90 px en
+           vertical y 80 en horizontal. Va hasta el final, despues de las
+           reglas de ancho, para ganarles sin subir especificidad. */
+        header {
+            padding: 40px 0 26px;
+        }
+        .content {
+            margin-top: 0;
+            padding-top: 0;
+        }
+        #blog .section-title {
+            margin-top: 0;
+        }
+        @media (orientation: landscape) {
+            #servicios .section-title {
+                margin-top: 0;
+            }
+        }
     </style>
 </head>
 <body class="dark-mode">
@@ -613,7 +666,8 @@
                         </a>
                         <button type="button" class="copiar" data-copiar="mc.mxhectorvega.qzz.io:80"
                                 aria-label="Copiar la dirección del servidor de Minecraft">
-                            <i class="fas fa-cube"></i> Minecraft <span class="dir">mc.mxhectorvega.qzz.io:80</span>
+                            <i class="fas fa-cube"></i> Servidor Minecraft
+                            <span class="dir">mc.mxhectorvega.qzz.io:80<span class="ok"><i class="fas fa-check"></i> copiado</span></span>
                         </button>
                         <a href="https://examen.mxhectorvega.qzz.io/" target="_blank" rel="noopener" aria-label="Examen PFAM-2026, requiere acceso">
                             <i class="fas fa-graduation-cap"></i> Examen PFAM-2026 <i class="fas fa-lock candado"></i>
@@ -700,26 +754,35 @@
             }
         });
 
-        // Copiar la dirección de un servidor (Minecraft) al portapapeles
+        // Copiar la dirección del servidor de Minecraft al portapapeles.
+        // La dirección asoma al pasar el cursor; al hacer clic se queda a la
+        // vista con la marca de copiado unos segundos.
         document.querySelectorAll('button.copiar').forEach((boton) => {
+            let reloj;
             boton.addEventListener('click', async () => {
                 const texto = boton.dataset.copiar;
+                let ok = true;
                 try {
                     await navigator.clipboard.writeText(texto);
                 } catch (e) {
                     // Navegadores viejos o contexto no seguro
-                    const area = document.createElement('textarea');
-                    area.value = texto;
-                    document.body.appendChild(area);
-                    area.select();
-                    document.execCommand('copy');
-                    document.body.removeChild(area);
+                    try {
+                        const area = document.createElement('textarea');
+                        area.value = texto;
+                        area.setAttribute('readonly', '');
+                        area.style.position = 'absolute';
+                        area.style.left = '-9999px';
+                        document.body.appendChild(area);
+                        area.select();
+                        ok = document.execCommand('copy');
+                        document.body.removeChild(area);
+                    } catch (e2) {
+                        ok = false;
+                    }
                 }
-                const dir = boton.querySelector('.dir');
-                if (!dir) return;
-                const original = dir.textContent;
-                dir.textContent = '¡copiado!';
-                setTimeout(() => { dir.textContent = original; }, 1600);
+                boton.classList.toggle('copiado', ok);
+                clearTimeout(reloj);
+                reloj = setTimeout(() => boton.classList.remove('copiado'), 2000);
             });
         });
     </script>
