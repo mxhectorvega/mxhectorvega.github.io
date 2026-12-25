@@ -307,6 +307,11 @@
             width: 24px; /* Tamaño fijo para todos los iconos */
             height: 24px; /* Tamaño fijo para todos los iconos */
         }
+        /* El glifo del icono va centrado en su caja de 24px. Sin esto el
+           icono de Font Awesome queda ARRIBA del texto: la caja mide 24
+           pero el glifo solo ocupa su parte de arriba. Medido por tinta
+           en el pixel (SIMMOP): el icono caia 2.2px arriba del texto. */
+        .social-icons i { display: flex; align-items: center; justify-content: center; }
 
         /* Filtros para los iconos SVG en modo claro */
         body:not(.dark-mode) .social-icons img {
