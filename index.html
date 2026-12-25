@@ -797,5 +797,128 @@
             });
         });
     </script>
+
+    <script>
+    // ------------------------------------------------------------------
+    // Bloques vivos del portafolio: ultima entrada del blog y ultimo video
+    // del canal. Se pintan al cargar la pagina leyendo los feeds a traves
+    // del Worker del propio hostname (/feed/blog y /feed/yt). El bloque
+    // estatico de arriba queda como respaldo para quien no ejecute JS.
+    // Sin cron: el dato se resuelve en el navegador del visitante.
+    // ------------------------------------------------------------------
+    (() => {
+        const CANAL = "https://youtube.com/@mxhectorvega";
+        const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio",
+                       "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+
+        const esc = (s) => String(s).replace(/[&<>"']/g, (c) =>
+            ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+        function resumen(texto, limite = 150) {
+            const plano = String(texto).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+            if (plano.length <= limite) return plano;
+            let corte = plano.slice(0, limite);
+            const sp = corte.lastIndexOf(" ");
+            if (sp > 0) corte = corte.slice(0, sp);
+            return corte.replace(/[\s,.;:]+$/, "") + "…";
+        }
+
+        function fechaEs(d) {
+            return d.getUTCDate() + " de " + MESES[d.getUTCMonth()] + " de " + d.getUTCFullYear();
+        }
+
+        // Reemplaza lo que hay entre los comentarios <!-- X:inicio --> y
+        // <!-- X:fin --> por el HTML nuevo.
+        function pintar(inicio, fin, html) {
+            const w = document.createTreeWalker(document.body, NodeFilter.SHOW_COMMENT);
+            let a = null, b = null, n;
+            while ((n = w.nextNode())) {
+                const t = n.nodeValue.trim();
+                if (!a && t.startsWith(inicio)) a = n;
+                else if (a && t.startsWith(fin)) { b = n; break; }
+            }
+            if (!a || !b) return false;
+            let x = a.nextSibling;
+            while (x && x !== b) { const s = x.nextSibling; x.remove(); x = s; }
+            const tpl = document.createElement("template");
+            tpl.innerHTML = html;
+            b.parentNode.insertBefore(tpl.content, b);
+            return true;
+        }
+
+        function bloquePost(p) {
+            return '\n                    <a class="card" href="' + p.url + '">'
+                 + '\n                        <div class="card-meta">'
+                 + '\n                            <b>' + esc(p.title) + '</b>'
+                 + '\n                            <span>' + esc(p.resumen) + '</span>'
+                 + '\n                            <em>Leer →</em>'
+                 + '\n                        </div>'
+                 + '\n                    </a>\n                    ';
+        }
+
+        function bloqueVideo(v) {
+            const mini = v.thumb
+                ? '\n                <a class="thumb-link" href="' + v.url + '" target="_blank" rel="noopener">'
+                + '\n                    <img class="thumb" src="' + v.thumb + '" alt="" width="1280" height="720" loading="lazy"'
+                + ' onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg\'">'
+                + '\n                </a>'
+                : "";
+            return '\n            <article class="card card-video">' + mini
+                 + '\n                <div class="card-meta">'
+                 + '\n                    <b>' + esc(v.title) + '</b>'
+                 + '\n                    <span>' + v.fecha + '</span>'
+                 + '\n                    <div class="card-botones">'
+                 + '\n                        <a class="btn btn-solido" href="' + v.url + '" target="_blank" rel="noopener">Ver en YouTube</a>'
+                 + '\n                        <a class="btn btn-borde" href="' + CANAL + '" target="_blank" rel="noopener">Ir al canal</a>'
+                 + '\n                    </div>'
+                 + '\n                </div>'
+                 + '\n            </article>\n            ';
+        }
+
+        const txt = (el) => (el ? el.textContent : "");
+
+        async function ultimoPost() {
+            const r = await fetch("/feed/blog");
+            if (!r.ok) throw new Error("feed blog " + r.status);
+            const xml = new DOMParser().parseFromString(await r.text(), "application/xml");
+            let best = null;
+            [...xml.getElementsByTagName("item")].forEach((it, pos) => {
+                const d = new Date(txt(it.getElementsByTagName("pubDate")[0]));
+                if (isNaN(d)) return;
+                if (!best || d > best.d || (d.getTime() === best.d.getTime() && pos < best.pos)) {
+                    best = { d: d, pos: pos, title: txt(it.getElementsByTagName("title")[0]),
+                             url: txt(it.getElementsByTagName("link")[0]),
+                             resumen: resumen(txt(it.getElementsByTagName("description")[0])) };
+                }
+            });
+            if (!best) throw new Error("feed blog sin fechas");
+            return best;
+        }
+
+        async function ultimoVideo() {
+            const r = await fetch("/feed/yt");
+            if (!r.ok) throw new Error("feed yt " + r.status);
+            const xml = new DOMParser().parseFromString(await r.text(), "application/xml");
+            let best = null;
+            [...xml.getElementsByTagName("entry")].forEach((e) => {
+                const d = new Date(txt(e.getElementsByTagName("published")[0]));
+                if (isNaN(d)) return;
+                if (!best || d > best.d) {
+                    const id = txt(e.getElementsByTagName("yt:videoId")[0] || e.getElementsByTagName("videoId")[0]);
+                    best = { d: d, id: id, title: txt(e.getElementsByTagName("title")[0]),
+                             url: "https://www.youtube.com/watch?v=" + id,
+                             thumb: id ? "https://i.ytimg.com/vi/" + id + "/maxresdefault.jpg" : "" };
+                }
+            });
+            if (!best) throw new Error("feed yt sin entradas");
+            best.fecha = fechaEs(best.d);
+            return best;
+        }
+
+        // Cada bloque falla por su cuenta: si uno no responde, queda el estatico.
+        ultimoPost().then((p) => pintar("post:inicio", "post:fin", bloquePost(p))).catch(() => {});
+        ultimoVideo().then((v) => pintar("yt:inicio", "yt:fin", bloqueVideo(v))).catch(() => {});
+    })();
+    </script>
 </body>
 </html>
