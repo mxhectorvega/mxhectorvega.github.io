@@ -200,55 +200,67 @@
             padding: 20px 0;
         }
 
-        /* Tarjeta de contenido: último video y entrada del blog */
+        /* Tarjetas de contenido: ancho completo, una columna, cómodas al tacto */
         .card {
             display: flex;
-            align-items: center;
-            gap: 14px;
-            text-align: left;
-            padding: 10px;
+            flex-direction: column;
+            margin: 0 0 12px 0;
+            padding: 0;
+            overflow: hidden;
             border: 1px solid rgba(0, 0, 0, 0.10);
-            border-radius: 10px;
+            border-radius: 12px;
             background-color: var(--social-light);
             color: inherit;
             text-decoration: none;
-            transition: background-color var(--transition-speed), box-shadow var(--transition-speed);
+            text-align: left;
+            transition: background-color var(--transition-speed), border-color var(--transition-speed), box-shadow var(--transition-speed);
         }
         body.dark-mode .card {
             border-color: rgba(255, 255, 255, 0.10);
             background-color: var(--social-dark);
         }
-        .card:hover {
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        .card:hover,
+        .card:focus-visible {
+            border-color: #4e7a52;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
         }
         .card .thumb {
-            width: 150px;
-            height: 84px;
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            height: auto;
             object-fit: cover;
-            border-radius: 6px;
-            flex: 0 0 auto;
         }
         .card .card-meta {
             display: flex;
             flex-direction: column;
             gap: 6px;
-            min-width: 0;
+            padding: 14px 16px;
         }
         .card .card-meta b {
-            font-size: 1rem;
+            font-size: 1.02rem;
             font-weight: 700;
             line-height: 1.35;
         }
         .card .card-meta span {
-            font-size: 0.8rem;
-            color: var(--muted-light);
+            font-size: 0.82rem;
+            color: #666666; /* 5.04:1 sobre la tarjeta clara */
         }
         body.dark-mode .card .card-meta span {
-            color: var(--muted-dark);
+            color: #b4b4b4; /* 4.70:1 sobre la tarjeta oscura */
+        }
+        .card .card-meta em {
+            font-style: normal;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #47714b; /* 4.94:1 sobre la tarjeta clara */
+        }
+        body.dark-mode .card .card-meta em {
+            color: #9ccaa1; /* 5.28:1 sobre la tarjeta oscura */
         }
         .ver-todos a {
             display: inline-block;
-            margin-top: 12px;
+            margin: 2px 0 0 0;
             font-size: 0.9rem;
             color: inherit;
         }
@@ -313,10 +325,11 @@
         <!-- yt:inicio generado por /opt/data/scripts/portafolio-youtube-ultimo.py -->
 
         <a class="card" href="https://www.youtube.com/watch?v=RA-LaNvPQWQ" target="_blank" rel="noopener">
-            <img class="thumb" src="yt/RA-LaNvPQWQ.jpg" alt="" width="480" height="360" loading="lazy">
+            <img class="thumb" src="yt/RA-LaNvPQWQ.jpg" alt="" width="1280" height="720" loading="lazy">
             <span class="card-meta">
                 <b>Solución definitiva a los controladores para impresoras 🖨️ de red 🌐 en GNU Linux (comparativa). 🔥</b>
                 <span>4 de noviembre de 2023</span>
+                <em>Ver en YouTube →</em>
             </span>
         </a>
         <!-- yt:fin -->
@@ -327,6 +340,7 @@
             <span class="card-meta">
                 <b>Bienvenida</b>
                 <span>Qué es este blog, quién escribe y qué vas a encontrar: juegos en la laptop, retro, homelab y Linux.</span>
+                <em>Leer →</em>
             </span>
         </a>
         <p class="ver-todos"><a href="https://blog.mxhectorvega.qzz.io/">Ver todos los posts →</a></p>
