@@ -20,6 +20,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://cdnjs.cloudflare.com">
     <style>
+        /* El padding va DENTRO del ancho: sin esto, width:100% y flex-basis
+           se suman al padding y desbordan en movil. */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
         :root {
             --background-light: #f9f9f9;
             --background-dark: #1a1a1a;
@@ -29,6 +36,9 @@
             --social-dark: #444;
             --muted-light: #888;
             --muted-dark: #999;
+            --accent: #4e7a52;
+            --accent-claro: #47714b;   /* 4.94:1 sobre tarjeta clara */
+            --accent-oscuro: #9ccaa1;  /* 5.28:1 sobre tarjeta oscura */
             --transition-speed: 0.3s;
         }
         body {
@@ -67,10 +77,61 @@
             margin: 0px 0;
             color: inherit;
         }
+        /* ===================== Estructura =====================
+           Movil: una sola columna, todo del mismo ancho, en este orden:
+           logo, descripcion, redes, bienvenida del blog, servicios,
+           donaciones, video.
+           Escritorio: los botones a la izquierda y a la derecha la
+           bienvenida del blog con el video debajo. */
         .content {
             text-align: center;
             padding: 5px;
             margin: 5px 0;
+            display: flex;
+            flex-direction: column;
+        }
+        .cols,
+        .col {
+            display: contents; /* en movil los bloques se aplanan */
+        }
+        #redes {
+            order: 2;
+        }
+        #blog {
+            order: 3;
+        }
+        #servicios {
+            order: 4;
+        }
+        #apoyo {
+            order: 5;
+        }
+        #video {
+            order: 6;
+        }
+        @media (min-width: 900px) {
+            body {
+                max-width: 1040px; /* dos columnas necesitan aire */
+            }
+            .content {
+                display: block;
+            }
+            .cols {
+                display: flex;
+                align-items: flex-start;
+                gap: 32px;
+                text-align: left;
+            }
+            .col {
+                display: block;
+                flex: 1 1 0;
+                min-width: 0;
+            }
+            #blog .section-title,
+            #video .section-title,
+            #blog .ver-todos {
+                text-align: left;
+            }
         }
         .social-icons {
             display: flex;
@@ -200,7 +261,7 @@
             padding: 20px 0;
         }
 
-        /* Tarjetas de contenido: ancho completo, una columna, cómodas al tacto */
+        /* Tarjetas de contenido */
         .card {
             display: flex;
             flex-direction: column;
@@ -219,10 +280,14 @@
             border-color: rgba(255, 255, 255, 0.10);
             background-color: var(--social-dark);
         }
-        .card:hover,
-        .card:focus-visible {
-            border-color: #4e7a52;
+        a.card:hover,
+        a.card:focus-visible {
+            border-color: var(--accent);
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+        }
+        .card .thumb-link {
+            display: block;
+            line-height: 0;
         }
         .card .thumb {
             display: block;
@@ -242,27 +307,88 @@
             font-weight: 700;
             line-height: 1.35;
         }
-        .card .card-meta span {
+        .card .card-meta > span {
             font-size: 0.82rem;
             color: #666666; /* 5.04:1 sobre la tarjeta clara */
         }
-        body.dark-mode .card .card-meta span {
+        body.dark-mode .card .card-meta > span {
             color: #b4b4b4; /* 4.70:1 sobre la tarjeta oscura */
         }
         .card .card-meta em {
             font-style: normal;
             font-size: 0.88rem;
             font-weight: 700;
-            color: #47714b; /* 4.94:1 sobre la tarjeta clara */
+            color: var(--accent-claro);
         }
         body.dark-mode .card .card-meta em {
-            color: #9ccaa1; /* 5.28:1 sobre la tarjeta oscura */
+            color: var(--accent-oscuro);
+        }
+        /* Botones del video: ver en YouTube e ir al canal */
+        .card-botones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 4px;
+        }
+        .btn {
+            flex: 1 1 150px;
+            text-align: center;
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 700;
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            transition: background-color var(--transition-speed), border-color var(--transition-speed), color var(--transition-speed);
+        }
+        .btn-solido {
+            background-color: var(--accent-claro);
+            color: #ffffff; /* 5.5:1 */
+        }
+        .btn-solido:hover {
+            background-color: #3f6a44;
+        }
+        .btn-borde {
+            border-color: var(--accent-claro);
+            color: var(--accent-claro);
+        }
+        .btn-borde:hover {
+            background-color: rgba(78, 122, 82, 0.12);
+        }
+        body.dark-mode .btn-solido {
+            background-color: var(--accent-oscuro);
+            color: #1a1a1a;
+        }
+        body.dark-mode .btn-solido:hover {
+            background-color: #86b48b;
+        }
+        body.dark-mode .btn-borde {
+            border-color: var(--accent-oscuro);
+            color: var(--accent-oscuro);
+        }
+        body.dark-mode .btn-borde:hover {
+            background-color: rgba(156, 202, 161, 0.16);
         }
         .ver-todos a {
             display: inline-block;
             margin: 2px 0 0 0;
             font-size: 0.9rem;
             color: inherit;
+        }
+
+        /* Movil: todo del mismo ancho, un renglon por enlace */
+        @media (max-width: 899px) {
+            .social-icons {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+            }
+            .social-icons a,
+            .social-icons button {
+                width: 100%;
+                justify-content: flex-start;
+                padding: 16px 18px;
+            }
         }
 
         @media (max-width: 768px) {
@@ -276,11 +402,6 @@
             .content {
                 padding: 15px;
                 margin: 15px 0;
-            }
-            .social-icons a,
-            .social-icons button {
-                padding: 15px 20px;
-                font-size: 1.2em;
             }
         }
         @media (max-width: 480px) {
@@ -297,7 +418,7 @@
             }
             .social-icons a,
             .social-icons button {
-                padding: 12px 15px;
+                padding: 14px 16px;
                 font-size: 1.1em;
             }
             .dir {
@@ -319,99 +440,123 @@
         </div>
     </header>
     <main class="content">
+        <div class="cols">
 
-        <!-- ===================== ÚLTIMO VIDEO ===================== -->
-        <h2 class="section-title">Último en YouTube</h2>
-        <!-- yt:inicio generado por /opt/data/scripts/portafolio-youtube-ultimo.py -->
+            <!-- ============ COLUMNA IZQUIERDA (botones) ============ -->
+            <div class="col col-botones">
 
-        <a class="card" href="https://www.youtube.com/watch?v=RA-LaNvPQWQ" target="_blank" rel="noopener">
-            <img class="thumb" src="yt/RA-LaNvPQWQ.jpg" alt="" width="1280" height="720" loading="lazy">
-            <span class="card-meta">
-                <b>Solución definitiva a los controladores para impresoras 🖨️ de red 🌐 en GNU Linux (comparativa). 🔥</b>
-                <span>4 de noviembre de 2023</span>
-                <em>Ver en YouTube →</em>
-            </span>
-        </a>
-        <!-- yt:fin -->
+                <!-- ===================== REDES ===================== -->
+                <section id="redes">
+                    <h2 class="section-title">Redes</h2>
+                    <div class="social-icons">
+                        <a href="https://github.com/mxhectorvega" target="_blank" rel="noopener" class="github" aria-label="GitHub">
+                            <i class="fab fa-github"></i> GitHub
+                        </a>
+                        <a href="https://blog.mxhectorvega.qzz.io" target="_blank" rel="noopener" aria-label="Blog">
+                            <i class="fas fa-blog"></i> Blog
+                        </a>
+                        <a href="https://youtube.com/@mxhectorvega" target="_blank" rel="noopener" class="youtube" aria-label="YouTube">
+                            <i class="fab fa-youtube"></i> YouTube
+                        </a>
+                        <a href="https://twitter.com/mxhectorvega" target="_blank" rel="noopener" class="twitter" aria-label="Twitter">
+                            <i class="fab fa-twitter"></i> Twitter
+                        </a>
+                        <a href="https://instagram.com/mxhectorvega" target="_blank" rel="noopener" class="instagram" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i> Instagram
+                        </a>
+                        <a href="https://www.facebook.com/mxhectorvega.web" target="_blank" rel="noopener" class="facebook" aria-label="Facebook">
+                            <i class="fab fa-facebook"></i> Facebook
+                        </a>
+                        <a href="https://tiktok.com/@mxhectorvega" target="_blank" rel="noopener" class="tiktok" aria-label="TikTok">
+                            <i class="fab fa-tiktok"></i> TikTok
+                        </a>
+                        <a href="https://twitch.com/mxhectorvega" target="_blank" rel="noopener" class="twitch" aria-label="Twitch">
+                            <i class="fab fa-twitch"></i> Twitch
+                        </a>
+                    </div>
+                </section>
 
-        <!-- ===================== DEL BLOG ===================== -->
-        <h2 class="section-title">Del blog</h2>
-        <a class="card" href="https://blog.mxhectorvega.qzz.io/posts/bienvenida/">
-            <span class="card-meta">
-                <b>Bienvenida</b>
-                <span>Qué es este blog, quién escribe y qué vas a encontrar: juegos en la laptop, retro, homelab y Linux.</span>
-                <em>Leer →</em>
-            </span>
-        </a>
-        <p class="ver-todos"><a href="https://blog.mxhectorvega.qzz.io/">Ver todos los posts →</a></p>
+                <!-- ===================== SERVICIOS ===================== -->
+                <section id="servicios">
+                    <h2 class="section-title">Servicios</h2>
+                    <div class="social-icons">
+                        <a href="https://met.mxhectorvega.qzz.io" target="_blank" rel="noopener" aria-label="SIMMOP Veracruz">
+                            <i class="fas fa-water"></i> SIMMOP
+                        </a>
+                        <a href="https://retrogames.mxhectorvega.qzz.io" target="_blank" rel="noopener" aria-label="Retrogames">
+                            <i class="fas fa-gamepad"></i> Retrogames
+                        </a>
+                        <a href="https://bsm.mxhectorvega.qzz.io" target="_blank" rel="noopener" aria-label="BSM">
+                            <i class="fas fa-shield-alt"></i> BSM
+                        </a>
+                        <a href="https://inteligencia.mxhectorvega.qzz.io" target="_blank" rel="noopener" aria-label="AnythingLLM">
+                            <i class="fas fa-robot"></i> AnythingLLM
+                        </a>
+                        <a href="https://jellyfin.mxhectorvega.qzz.io" target="_blank" rel="noopener" aria-label="Jellyfin Server">
+                            <img src="jellyfin.svg" alt="Jellyfin"> Jellyfin
+                        </a>
+                        <button type="button" class="copiar" data-copiar="mc.mxhectorvega.qzz.io:80"
+                                aria-label="Copiar la dirección del servidor de Minecraft">
+                            <i class="fas fa-cube"></i> Minecraft <span class="dir">mc.mxhectorvega.qzz.io:80</span>
+                        </button>
+                        <a href="https://examen.mxhectorvega.qzz.io/" target="_blank" rel="noopener" aria-label="Examen PFAM-2026, requiere acceso">
+                            <i class="fas fa-graduation-cap"></i> Examen PFAM-2026 <i class="fas fa-lock candado"></i>
+                        </a>
+                    </div>
+                </section>
 
-        <!-- ===================== SERVICIOS ===================== -->
-        <h2 class="section-title">Servicios</h2>
-        <div class="social-icons">
-            <a href="https://met.mxhectorvega.qzz.io" target="_blank" rel="noopener" aria-label="SIMMOP Veracruz">
-                <i class="fas fa-water"></i> SIMMOP
-            </a>
-            <a href="https://retrogames.mxhectorvega.qzz.io" target="_blank" rel="noopener" aria-label="Retrogames">
-                <i class="fas fa-gamepad"></i> Retrogames
-            </a>
-            <a href="https://bsm.mxhectorvega.qzz.io" target="_blank" rel="noopener" aria-label="BSM">
-                <i class="fas fa-shield-alt"></i> BSM
-            </a>
-            <a href="https://inteligencia.mxhectorvega.qzz.io" target="_blank" rel="noopener" aria-label="AnythingLLM">
-                <i class="fas fa-robot"></i> AnythingLLM
-            </a>
-            <a href="https://jellyfin.mxhectorvega.qzz.io" target="_blank" rel="noopener" aria-label="Jellyfin Server">
-                <img src="jellyfin.svg" alt="Jellyfin"> Jellyfin
-            </a>
-            <button type="button" class="copiar" data-copiar="mc.mxhectorvega.qzz.io:80"
-                    aria-label="Copiar la dirección del servidor de Minecraft">
-                <i class="fas fa-cube"></i> Minecraft <span class="dir">mc.mxhectorvega.qzz.io:80</span>
-            </button>
-            <a href="https://examen.mxhectorvega.qzz.io/" target="_blank" rel="noopener" aria-label="Examen PFAM-2026, requiere acceso">
-                <i class="fas fa-graduation-cap"></i> Examen PFAM-2026 <i class="fas fa-lock candado"></i>
-            </a>
+                <!-- ===================== DONACIONES ===================== -->
+                <section id="apoyo">
+                    <h2 class="section-title">Donaciones</h2>
+                    <div class="social-icons">
+                        <a href="https://www.paypal.com/donate/?hosted_button_id=GLZPMA229JT8U" target="_blank" rel="noopener" class="paypal" aria-label="PayPal Donaciones">
+                            <i class="fab fa-paypal"></i> PayPal Donaciones
+                        </a>
+                        <a href="https://buymeacoffee.com/mxhectorvega" target="_blank" rel="noopener" class="buymeacoffee" aria-label="Comprame un café">
+                            <i class="fas fa-coffee"></i> Comprame un café
+                        </a>
+                    </div>
+                </section>
+            </div>
+
+            <!-- ============ COLUMNA DERECHA (contenido) ============ -->
+            <div class="col col-contenido">
+
+                <!-- ===================== DEL BLOG ===================== -->
+                <section id="blog">
+                    <h2 class="section-title">Del blog</h2>
+                    <a class="card" href="https://blog.mxhectorvega.qzz.io/posts/bienvenida/">
+                        <div class="card-meta">
+                            <b>Bienvenida</b>
+                            <span>Qué es este blog, quién escribe y qué vas a encontrar: juegos en la laptop, retro, homelab y Linux.</span>
+                            <em>Leer →</em>
+                        </div>
+                    </a>
+                    <p class="ver-todos"><a href="https://blog.mxhectorvega.qzz.io/">Ver todos los posts →</a></p>
+                </section>
+
+                <!-- ===================== ÚLTIMO VIDEO ===================== -->
+                <section id="video">
+                    <h2 class="section-title">Último en YouTube</h2>
+                    <!-- yt:inicio generado por /opt/data/scripts/portafolio-youtube-ultimo.py -->
+
+            <article class="card card-video">
+                <a class="thumb-link" href="https://www.youtube.com/watch?v=RA-LaNvPQWQ" target="_blank" rel="noopener">
+                    <img class="thumb" src="yt/RA-LaNvPQWQ.jpg" alt="" width="1280" height="720" loading="lazy">
+                </a>
+                <div class="card-meta">
+                    <b>Solución definitiva a los controladores para impresoras 🖨️ de red 🌐 en GNU Linux (comparativa). 🔥</b>
+                    <span>4 de noviembre de 2023</span>
+                    <div class="card-botones">
+                        <a class="btn btn-solido" href="https://www.youtube.com/watch?v=RA-LaNvPQWQ" target="_blank" rel="noopener">Ver en YouTube</a>
+                        <a class="btn btn-borde" href="https://youtube.com/@mxhectorvega" target="_blank" rel="noopener">Ir al canal</a>
+                    </div>
+                </div>
+            </article>
+            <!-- yt:fin -->
+                </section>
+            </div>
         </div>
-
-        <!-- ===================== REDES ===================== -->
-        <h2 class="section-title">Redes</h2>
-        <div class="social-icons">
-            <a href="https://github.com/mxhectorvega" target="_blank" rel="noopener" class="github" aria-label="GitHub">
-                <i class="fab fa-github"></i> GitHub
-            </a>
-            <a href="https://blog.mxhectorvega.qzz.io" target="_blank" rel="noopener" aria-label="Blog">
-                <i class="fas fa-blog"></i> Blog
-            </a>
-            <a href="https://youtube.com/@mxhectorvega" target="_blank" rel="noopener" class="youtube" aria-label="YouTube">
-                <i class="fab fa-youtube"></i> YouTube
-            </a>
-            <a href="https://twitter.com/mxhectorvega" target="_blank" rel="noopener" class="twitter" aria-label="Twitter">
-                <i class="fab fa-twitter"></i> Twitter
-            </a>
-            <a href="https://instagram.com/mxhectorvega" target="_blank" rel="noopener" class="instagram" aria-label="Instagram">
-                <i class="fab fa-instagram"></i> Instagram
-            </a>
-            <a href="https://www.facebook.com/mxhectorvega.web" target="_blank" rel="noopener" class="facebook" aria-label="Facebook">
-                <i class="fab fa-facebook"></i> Facebook
-            </a>
-            <a href="https://tiktok.com/@mxhectorvega" target="_blank" rel="noopener" class="tiktok" aria-label="TikTok">
-                <i class="fab fa-tiktok"></i> TikTok
-            </a>
-            <a href="https://twitch.com/mxhectorvega" target="_blank" rel="noopener" class="twitch" aria-label="Twitch">
-                <i class="fab fa-twitch"></i> Twitch
-            </a>
-        </div>
-
-        <!-- ===================== APOYO ===================== -->
-        <h2 class="section-title">Apoyo</h2>
-        <div class="social-icons">
-            <a href="https://www.paypal.com/donate/?hosted_button_id=GLZPMA229JT8U" target="_blank" rel="noopener" class="paypal" aria-label="PayPal Donaciones">
-                <i class="fab fa-paypal"></i> PayPal Donaciones
-            </a>
-            <a href="https://buymeacoffee.com/mxhectorvega" target="_blank" rel="noopener" class="buymeacoffee" aria-label="Comprame un café">
-                <i class="fas fa-coffee"></i> Comprame un café
-            </a>
-        </div>
-
     </main>
     <footer>
         <p>🄯 2026 Todos los derechos reservados.</p>
