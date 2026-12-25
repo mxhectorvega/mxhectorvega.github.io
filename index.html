@@ -77,6 +77,21 @@
             margin: 0px 0;
             color: inherit;
         }
+        /* Reseña breve bajo el logo, despues de "Retro Geek" */
+        .profile-description .tag {
+            font-size: 1.2em;
+            margin: 0;
+        }
+        .profile-description .bio {
+            font-size: 0.95rem;
+            line-height: 1.55;
+            color: #666666; /* 5.04:1 sobre el fondo claro */
+            max-width: 580px;
+            margin: 8px auto 0;
+        }
+        body.dark-mode .profile-description .bio {
+            color: #b4b4b4; /* 4.70:1 sobre el fondo oscuro */
+        }
         /* ===================== Estructura =====================
            El corte es por ORIENTACION, no por ancho de pantalla: asi el
            telefono acostado se acomoda igual que la computadora.
@@ -197,12 +212,19 @@
             font-size: 0.8em;
             opacity: 0.6;
         }
-        /* Dirección de servidor: monoespaciada y discreta */
+        /* Dirección de servidor: monoespaciada y discreta, en su propio
+           renglón dentro del botón para que no se salga del cuadro */
+        .social-icons button.copiar {
+            flex-wrap: wrap;
+            row-gap: 5px;
+        }
         .dir {
-            margin-left: 0.5em;
+            flex: 1 1 100%;
+            margin: 0 0 0 32px; /* alineada con el texto, no con el icono */
             font-family: 'SFMono-Regular', Consolas, monospace;
-            font-size: 0.78em;
+            font-size: 0.72em;
             opacity: 0.65;
+            overflow-wrap: anywhere; /* si aun asi no cabe, parte la cadena */
         }
         .toggle-switch {
             position: absolute;
@@ -477,9 +499,6 @@
                 padding: 14px 16px;
                 font-size: 1.1em;
             }
-            .dir {
-                display: none; /* En pantallas chicas estorba */
-            }
         }
     </style>
 </head>
@@ -492,7 +511,8 @@
         <img src="logo.svg" alt="Foto de perfil de mxhectorvega" class="profile-pic" loading="lazy">
         <h1><a href="index.html" style="color: inherit; text-decoration: none;">HÉCTOR VEGA</a></h1>
         <div class="profile-description">
-            <p>Retro Geek</p>
+            <p class="tag">Retro Geek</p>
+            <p class="bio">Retro geek de Veracruz, México. Desde 2020 armo mi propio homelab: Linux, redes, Proxmox y self-hosting. Lo que aprendo lo escribo en el blog.</p>
         </div>
         <nav class="redes" aria-label="Redes sociales">
             <a href="https://github.com/mxhectorvega" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
@@ -612,13 +632,16 @@
                 <!-- ===================== DEL BLOG ===================== -->
                 <section id="blog">
                     <h2 class="section-title">Del blog</h2>
-                    <a class="card" href="https://blog.mxhectorvega.qzz.io/posts/bienvenida/">
+                    <!-- post:inicio generado por /opt/data/scripts/portafolio-youtube-ultimo.py -->
+
+                    <a class="card" href="https://blog.mxhectorvega.qzz.io/posts/bbr-tcp-congestion-control-homelab-2026/">
                         <div class="card-meta">
-                            <b>Bienvenida</b>
-                            <span>Qué es este blog, quién escribe y qué vas a encontrar: juegos en la laptop, retro, homelab y Linux.</span>
+                            <b>BBR en el homelab: por qué cambié CUBIC por BBR (y cuándo no sirve)</b>
+                            <span>La LAN ya iba a 933 Mbps sin retransmisiones. El cuello estaba en la WAN: por eso todos los nodos corren BBR + fq, y esto es lo que mejora y lo que…</span>
                             <em>Leer →</em>
                         </div>
                     </a>
+                    <!-- post:fin -->
                     <p class="ver-todos"><a href="https://blog.mxhectorvega.qzz.io/">Ver todos los posts →</a></p>
                 </section>
 
