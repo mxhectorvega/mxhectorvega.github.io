@@ -78,16 +78,23 @@
             margin: 0px 0;
             color: inherit;
         }
-        /* Reseña breve bajo el logo */
+        /* Reseña breve bajo el logo.
+           Vertical (por defecto): mas pequena, para que no empuje el resto
+           de la pagina. Horizontal: mas grande, que ahi sobra ancho. */
         .profile-description .bio {
-            font-size: 1.25rem;
-            line-height: 1.6;
+            font-size: 1.05rem;
+            line-height: 1.55;
             color: #4d4d4d; /* 8.03:1 sobre el fondo claro */
             max-width: 580px;
             margin: 0 auto;
         }
         body.dark-mode .profile-description .bio {
             color: #d0d0d0; /* 11.28:1 sobre el fondo oscuro */
+        }
+        @media (orientation: landscape) {
+            .profile-description .bio {
+                font-size: 1.35rem;
+            }
         }
         /* ===================== Estructura =====================
            El corte es por ORIENTACION, no por ancho de pantalla: asi el
