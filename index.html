@@ -133,11 +133,13 @@
                 text-align: left;
             }
         }
+        /* Servicios y donaciones: un boton por renglon, a todo el ancho de
+           su columna, igual en movil y en escritorio. */
         .social-icons {
             display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 15px;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 10px;
         }
         .social-icons a,
         .social-icons button {
@@ -146,9 +148,10 @@
             font-size: 1.2em;
             display: flex;
             align-items: center;
-            justify-content: center;
+            justify-content: flex-start;
+            width: 100%;
             color: inherit;
-            padding: 18px 24px;
+            padding: 16px 18px;
             border: 0;
             border-radius: 10px;
             background-color: var(--social-light);
@@ -376,18 +379,53 @@
             color: inherit;
         }
 
-        /* Movil: todo del mismo ancho, un renglon por enlace */
+        /* Redes: una sola linea de logos, sin forma de boton */
+        .redes {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 2px;
+        }
+        .redes a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            color: var(--muted-light);
+            text-decoration: none;
+            font-size: 1.4rem;
+            line-height: 1;
+            transition: color var(--transition-speed), background-color var(--transition-speed);
+        }
+        .redes a i {
+            margin: 0;
+            width: auto;
+            height: auto;
+            line-height: 1;
+        }
+        .redes a:hover,
+        .redes a:focus-visible {
+            color: var(--accent-claro);
+            background-color: rgba(78, 122, 82, 0.12);
+        }
+        body.dark-mode .redes a {
+            color: var(--muted-dark);
+        }
+        body.dark-mode .redes a:hover,
+        body.dark-mode .redes a:focus-visible {
+            color: var(--accent-oscuro);
+            background-color: rgba(156, 202, 161, 0.16);
+        }
+
+        /* Movil: todo del mismo ancho */
         @media (max-width: 899px) {
-            .social-icons {
-                flex-direction: column;
-                align-items: stretch;
-                gap: 10px;
-            }
-            .social-icons a,
-            .social-icons button {
-                width: 100%;
-                justify-content: flex-start;
-                padding: 16px 18px;
+            .redes a {
+                width: 38px;
+                height: 38px;
+                font-size: 1.25rem;
             }
         }
 
@@ -448,30 +486,30 @@
                 <!-- ===================== REDES ===================== -->
                 <section id="redes">
                     <h2 class="section-title">Redes</h2>
-                    <div class="social-icons">
-                        <a href="https://github.com/mxhectorvega" target="_blank" rel="noopener" class="github" aria-label="GitHub">
-                            <i class="fab fa-github"></i> GitHub
+                    <div class="redes">
+                        <a href="https://github.com/mxhectorvega" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+                            <i class="fab fa-github"></i>
                         </a>
-                        <a href="https://blog.mxhectorvega.qzz.io" target="_blank" rel="noopener" aria-label="Blog">
-                            <i class="fas fa-blog"></i> Blog
+                        <a href="https://blog.mxhectorvega.qzz.io" target="_blank" rel="noopener" aria-label="Blog" title="Blog">
+                            <i class="fas fa-blog"></i>
                         </a>
-                        <a href="https://youtube.com/@mxhectorvega" target="_blank" rel="noopener" class="youtube" aria-label="YouTube">
-                            <i class="fab fa-youtube"></i> YouTube
+                        <a href="https://youtube.com/@mxhectorvega" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube">
+                            <i class="fab fa-youtube"></i>
                         </a>
-                        <a href="https://twitter.com/mxhectorvega" target="_blank" rel="noopener" class="twitter" aria-label="Twitter">
-                            <i class="fab fa-twitter"></i> Twitter
+                        <a href="https://twitter.com/mxhectorvega" target="_blank" rel="noopener" aria-label="Twitter" title="Twitter">
+                            <i class="fab fa-twitter"></i>
                         </a>
-                        <a href="https://instagram.com/mxhectorvega" target="_blank" rel="noopener" class="instagram" aria-label="Instagram">
-                            <i class="fab fa-instagram"></i> Instagram
+                        <a href="https://instagram.com/mxhectorvega" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+                            <i class="fab fa-instagram"></i>
                         </a>
-                        <a href="https://www.facebook.com/mxhectorvega.web" target="_blank" rel="noopener" class="facebook" aria-label="Facebook">
-                            <i class="fab fa-facebook"></i> Facebook
+                        <a href="https://www.facebook.com/mxhectorvega.web" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">
+                            <i class="fab fa-facebook"></i>
                         </a>
-                        <a href="https://tiktok.com/@mxhectorvega" target="_blank" rel="noopener" class="tiktok" aria-label="TikTok">
-                            <i class="fab fa-tiktok"></i> TikTok
+                        <a href="https://tiktok.com/@mxhectorvega" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok">
+                            <i class="fab fa-tiktok"></i>
                         </a>
-                        <a href="https://twitch.com/mxhectorvega" target="_blank" rel="noopener" class="twitch" aria-label="Twitch">
-                            <i class="fab fa-twitch"></i> Twitch
+                        <a href="https://twitch.com/mxhectorvega" target="_blank" rel="noopener" aria-label="Twitch" title="Twitch">
+                            <i class="fab fa-twitch"></i>
                         </a>
                     </div>
                 </section>
