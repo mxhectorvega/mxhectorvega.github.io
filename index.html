@@ -200,6 +200,59 @@
             padding: 20px 0;
         }
 
+        /* Tarjeta de contenido: último video y entrada del blog */
+        .card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-align: left;
+            padding: 10px;
+            border: 1px solid rgba(0, 0, 0, 0.10);
+            border-radius: 10px;
+            background-color: var(--social-light);
+            color: inherit;
+            text-decoration: none;
+            transition: background-color var(--transition-speed), box-shadow var(--transition-speed);
+        }
+        body.dark-mode .card {
+            border-color: rgba(255, 255, 255, 0.10);
+            background-color: var(--social-dark);
+        }
+        .card:hover {
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .card .thumb {
+            width: 150px;
+            height: 84px;
+            object-fit: cover;
+            border-radius: 6px;
+            flex: 0 0 auto;
+        }
+        .card .card-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-width: 0;
+        }
+        .card .card-meta b {
+            font-size: 1rem;
+            font-weight: 700;
+            line-height: 1.35;
+        }
+        .card .card-meta span {
+            font-size: 0.8rem;
+            color: var(--muted-light);
+        }
+        body.dark-mode .card .card-meta span {
+            color: var(--muted-dark);
+        }
+        .ver-todos a {
+            display: inline-block;
+            margin-top: 12px;
+            font-size: 0.9rem;
+            color: inherit;
+        }
+
         @media (max-width: 768px) {
             .profile-pic {
                 width: 140px;
@@ -254,6 +307,29 @@
         </div>
     </header>
     <main class="content">
+
+        <!-- ===================== ÚLTIMO VIDEO ===================== -->
+        <h2 class="section-title">Último en YouTube</h2>
+        <!-- yt:inicio generado por /opt/data/scripts/portafolio-youtube-ultimo.py -->
+
+        <a class="card" href="https://www.youtube.com/watch?v=RA-LaNvPQWQ" target="_blank" rel="noopener">
+            <img class="thumb" src="yt/RA-LaNvPQWQ.jpg" alt="" width="480" height="360" loading="lazy">
+            <span class="card-meta">
+                <b>Solución definitiva a los controladores para impresoras 🖨️ de red 🌐 en GNU Linux (comparativa). 🔥</b>
+                <span>4 de noviembre de 2023</span>
+            </span>
+        </a>
+        <!-- yt:fin -->
+
+        <!-- ===================== DEL BLOG ===================== -->
+        <h2 class="section-title">Del blog</h2>
+        <a class="card" href="https://blog.mxhectorvega.qzz.io/posts/bienvenida/">
+            <span class="card-meta">
+                <b>Bienvenida</b>
+                <span>Qué es este blog, quién escribe y qué vas a encontrar: juegos en la laptop, retro, homelab y Linux.</span>
+            </span>
+        </a>
+        <p class="ver-todos"><a href="https://blog.mxhectorvega.qzz.io/">Ver todos los posts →</a></p>
 
         <!-- ===================== SERVICIOS ===================== -->
         <h2 class="section-title">Servicios</h2>
